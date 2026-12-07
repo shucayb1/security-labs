@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 575" width="1000" height="575" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#bdb9b0"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b78d8"/></marker>
+  </defs>
+  <rect width="1000" height="575" fill="#ffffff"/>
+  <text x="30" y="42" font-size="18" font-weight="600" fill="#1f1f1f">The whole on-premises LAN reaches Azure through one IPsec tunnel</text>
+
+  <!-- On-premises -->
+  <rect x="30" y="70" width="370" height="440" rx="10" fill="none" stroke="#cfcbc2" stroke-width="1.5"/>
+  <text x="50" y="100" font-size="15" font-weight="600" fill="#1f1f1f">On-premises network</text>
+  <text x="50" y="122" font-size="13" fill="#555">192.168.1.0/24</text>
+
+  <rect x="60" y="150" width="310" height="95" rx="8" fill="#fff" stroke="#cfcbc2" stroke-width="1.5"/>
+  <text x="80" y="178" font-size="15" font-weight="600" fill="#1f1f1f">Endpoint</text>
+  <text x="80" y="202" font-size="13" fill="#444">192.168.1.x from DHCP</text>
+  <text x="80" y="224" font-size="13" fill="#444">Default gateway 192.168.1.1 · no VPN client</text>
+
+  <line x1="215" y1="245" x2="215" y2="298" stroke="#bdb9b0" stroke-width="1.5" marker-end="url(#gray)"/>
+  <text x="227" y="276" font-size="13" fill="#555">LAN</text>
+
+  <rect x="60" y="300" width="310" height="140" rx="8" fill="#fff" stroke="#cfcbc2" stroke-width="1.5"/>
+  <text x="80" y="328" font-size="15" font-weight="600" fill="#1f1f1f">UniFi gateway</text>
+  <text x="80" y="352" font-size="13" fill="#444">LAN 192.168.1.1</text>
+  <text x="80" y="374" font-size="13" fill="#444">IPsec Phase 1 + Phase 2</text>
+  <text x="80" y="396" font-size="13" fill="#444">Starts the tunnel (initiator)</text>
+  <text x="80" y="418" font-size="13" fill="#444">WAN behind ISP CGNAT, NAT-T</text>
+
+  <!-- Tunnel -->
+  <path d="M370,370 H450 V228 H618" fill="none" stroke="#3b78d8" stroke-width="2.5" marker-start="url(#blue)" marker-end="url(#blue)"/>
+  <text x="462" y="290" font-size="13" font-weight="600" fill="#1f1f1f">IPsec tunnel</text>
+  <text x="462" y="310" font-size="13" fill="#444">IKEv2, PSK</text>
+  <text x="462" y="330" font-size="13" fill="#444">UDP 4500</text>
+
+  <!-- Azure -->
+  <rect x="580" y="70" width="390" height="440" rx="10" fill="none" stroke="#cfcbc2" stroke-width="1.5"/>
+  <text x="600" y="100" font-size="15" font-weight="600" fill="#1f1f1f">Azure · lab-s2s-vnet</text>
+  <text x="600" y="122" font-size="13" fill="#555">10.2.0.0/16</text>
+
+  <rect x="600" y="140" width="350" height="150" rx="8" fill="none" stroke="#e3e0da" stroke-width="1.5"/>
+  <text x="620" y="166" font-size="13" fill="#555">GatewaySubnet · 10.2.255.0/27</text>
+  <rect x="620" y="180" width="310" height="95" rx="8" fill="#fff" stroke="#cfcbc2" stroke-width="1.5"/>
+  <text x="640" y="208" font-size="15" font-weight="600" fill="#1f1f1f">lab-s2s-gw · Basic</text>
+  <text x="640" y="232" font-size="13" fill="#444">Route-based, IKEv2, ResponderOnly</text>
+  <text x="640" y="254" font-size="13" fill="#444">Peer: lab-home-lng</text>
+
+  <line x1="900" y1="275" x2="900" y2="368" stroke="#bdb9b0" stroke-width="1.5" marker-end="url(#gray)"/>
+  <text x="888" y="322" font-size="13" fill="#555" text-anchor="end">decrypted</text>
+
+  <rect x="600" y="330" width="350" height="160" rx="8" fill="none" stroke="#e3e0da" stroke-width="1.5"/>
+  <text x="620" y="356" font-size="13" fill="#555">workload-subnet · 10.2.0.0/24</text>
+  <rect x="620" y="370" width="310" height="100" rx="8" fill="#fff" stroke="#cfcbc2" stroke-width="1.5"/>
+  <text x="640" y="398" font-size="15" font-weight="600" fill="#1f1f1f">lab-s2s-vm</text>
+  <text x="640" y="422" font-size="13" fill="#444">10.2.0.4 · no public IP</text>
+  <text x="640" y="444" font-size="13" fill="#444">NSG: SSH, ping from 192.168.1.0/24</text>
+
+  <text x="30" y="555" font-size="14" fill="#666">Lab network · on-premises LAN, IPsec tunnel, Azure VNet</text>
+</svg>
